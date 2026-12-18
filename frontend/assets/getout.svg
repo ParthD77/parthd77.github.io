@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <pattern id="roads" width="88" height="110" patternTransform="rotate(-27)" patternUnits="userSpaceOnUse">
+      <path fill="#e5eedb" d="M0 0h88v110H0z"/><path fill="none" stroke="white" stroke-width="6" d="M0 0H88V110H0zM44 0v110M0 44h88"/>
+    </pattern>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#67c7ed"/><stop offset="1" stop-color="#ffe1ac"/></linearGradient>
+    <path id="pin" d="M0 0C-5-9-36-38-36-60a36 36 0 1 1 72 0C36-38 5-9 0 0Z"/>
+  </defs>
+  <path fill="url(#roads)" d="M0 0h600v400H0z"/>
+  <path fill="#8bcfa2" d="M0 80 144 7l43 86L0 190zM336 400l-40-80 266-135 38 66v149Z"/>
+  <path d="M-30 390Q110 288 152 332T317 184Q390 35 634 62" fill="none" stroke="#6bc5da" stroke-width="60"/>
+  <path d="M-10 321 612 4M256-20l154 295 154 134" fill="none" stroke="#fff" stroke-width="14"/>
+  <path d="M91 296Q51 215 169 217T275 130Q300 80 404 122" fill="none" stroke="#144d54" stroke-width="6" stroke-dasharray="5 11" stroke-linecap="round"/>
+  <circle cx="91" cy="296" r="15" fill="#3079f4" stroke="white" stroke-width="6"/>
+  <g transform="translate(179 211)"><use href="#pin" fill="#f46649"/><circle cy="-60" r="15" fill="white"/></g>
+  <g transform="translate(392 192) rotate(8)">
+    <rect x="-111" y="-112" width="246" height="270" rx="15" fill="#103946" opacity=".23"/>
+    <rect x="-105" y="-122" width="246" height="270" rx="15" fill="#fff"/>
+    <path d="M-91-108H127V87H-91z" fill="url(#sky)"/>
+    <circle cx="65" cy="-60" r="26" fill="#ffefb4"/>
+    <path d="M-91 17-26-77 45 18 83-25 127 18V55H-91Z" fill="#42808b"/>
+    <path d="M-53-38-26-77 8-31-22-44-30-35-38-45Z" fill="#f6f8ff"/>
+    <path fill="#124d54" d="M-91-27 10 40 127-13V87H-91Z"/>
+    <path fill="#4bd1cd" d="M-49 38H78L10 52 127 76V87H-91V75L-6 49Z"/>
+    <path fill="#fe7052" d="M-65 128c-42-25-9-41 0-25 9-16 42 0 0 25"/>
+    <text x="-34" y="124" font-size="25" font-weight="bold" font-family="Arial,sans-serif" fill="#153c39">Saved spot</text>
+  </g>
+</svg>

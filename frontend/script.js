@@ -1,4 +1,4 @@
-tsParticles.loadJSON("tsparticles", "frontend/assets/particles.json");
+window.tsParticles?.loadJSON("tsparticles", "frontend/assets/particles.json");
 
 const API_BASE = 'https://parthdhroovji-me.onrender.com'; 
 
@@ -36,9 +36,11 @@ async function warmBackend() {
 warmBackend();
 
 
-// parallax on scroll
+const navbar = document.querySelector('.navbar');
+// Keep the mountain visible through the header at the top of the page.
 window.addEventListener("scroll", () => {
   const scrollY = window.scrollY;
+  navbar.classList.toggle('scrolled', scrollY > 12);
   document.getElementById("tsparticles").style.transform = `translateY(${scrollY * -0.2}px)`;
 });
 
@@ -90,21 +92,7 @@ iAmTypeWriter();
 
 
 
-/// Character count for chat input on base screen
-const input = document.getElementById("chatinput");
-const maxlength = input.getAttribute("maxlength");
-const charCount1 = document.getElementById("charCount1");
-
-input.addEventListener("input", function() {
-    const remainingChars = input.value.length;
-    charCount1.textContent = "Character limit: " + remainingChars + "/" + maxlength;
-});
-
-
-
-
-/// ai chatbot screen
-const chatForm = document.getElementById('chatform');
+const chatLauncher = document.getElementById('open-chat');
 const chatPopup = document.getElementById('chatbox-wrapper');
 const closeBtn = document.getElementById('close-chat');
 const sendBtn = document.getElementById('send-chat');
@@ -112,54 +100,16 @@ const inputBox = document.getElementById('chat-user-input');
 const chatMessages = document.getElementById('chat-messages');
 let isChatPending = false;
 
-document.querySelector('#chatbox-header p').textContent = "Parth's AI Companion";
-sendBtn.textContent = "Send";
-const initialBotMessage = chatMessages.querySelector('.message.bot');
-if (initialBotMessage) {
-  initialBotMessage.textContent = "Hi! Ask me anything about Parth. The first response may take a moment while the backend wakes up.";
+const counter = document.getElementById('charCount2');
+function updateCount() {
+  counter.textContent = inputBox.value.length + ' / ' + inputBox.maxLength;
 }
-
-
-/// Character count for chat input on ai chat screen
-const charCount2 = document.getElementById("charCount2");
-
-inputBox.addEventListener("input", function() {
-    const remainingChars = inputBox.value.length;
-    charCount2.textContent = "Character limit: " + remainingChars + "/" + maxlength;
+inputBox.addEventListener('input', updateCount);
+chatLauncher.addEventListener('click', () => chatPopup.showModal());
+closeBtn.addEventListener('click', () => chatPopup.close());
+chatPopup.addEventListener('click', event => {
+  if (event.target === chatPopup) chatPopup.close();
 });
-
-function handleChatAskButton(e) {
-  e.preventDefault();
-  const shouldSend = input.value.trim().length > 0;
-
-  document.body.style.overflow = 'hidden'; // disable page scrolling
-  chatPopup.classList.add("visible");
-  inputBox.value = input.value;
-  inputBox.dispatchEvent(new Event('input'));
-
-  if (shouldSend) {
-    sendMessage();
-  } else {
-    inputBox.focus();
-  }
-}
-chatForm.addEventListener("submit", handleChatAskButton);
-
-function handleChatCloseBtn(e) {
-  e.preventDefault();
-  document.body.style.overflow = '';
-  chatPopup.classList.remove("visible");
-  input.value = inputBox.value;
-  input.dispatchEvent(new Event('input'));
-}
-closeBtn.addEventListener("click", handleChatCloseBtn)
-chatPopup.addEventListener("click", e => {
-  if (e.target === chatPopup) {
-    handleChatCloseBtn(e);
-  }
-});
-
-
 
 // Send message
 async function sendMessage() {
@@ -177,6 +127,7 @@ async function sendMessage() {
 
   isChatPending = true;
   inputBox.value = "";
+  updateCount();
   sendBtn.disabled = true;
   inputBox.disabled = true;
 
@@ -202,8 +153,7 @@ async function sendMessage() {
     isChatPending = false;
     sendBtn.disabled = false;
     inputBox.disabled = false;
-    inputBox.focus();
-    inputBox.dispatchEvent(new Event('input'));
+    if (chatPopup.open) inputBox.focus();
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 }
@@ -288,53 +238,45 @@ async function ask_ai_api(userInput) {
 }
 
 
-document.querySelectorAll('.experience-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    const target = tab.dataset.experienceTab;
-
-    document.querySelectorAll('.experience-tab').forEach(item => {
-      const isActive = item === tab;
-      item.classList.toggle('active', isActive);
-      item.setAttribute('aria-selected', String(isActive));
-    });
-
-    document.querySelectorAll('.experience-panel').forEach(panel => {
-      const isActive = panel.dataset.experiencePanel === target;
-      panel.classList.toggle('active', isActive);
-      panel.hidden = !isActive;
+// Each tab list switches only the panels it controls.
+document.querySelectorAll('.experience-employers, .experience-tabs').forEach(list => {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  function selectTab(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    selected.focus({ preventScroll: true });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', event => {
+      const targets = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      selectTab(tabs[targets[event.key]]);
     });
   });
 });
 
-
-const projectsSection = document.getElementById('projects');
-const finalProject = projectsSection?.querySelector('.proj6');
-let projectScrollFrame = null;
-
-function updateFinalProjectState() {
-  projectScrollFrame = null;
-  if (!projectsSection || !finalProject) return;
-
-  const stickyTop = Number.parseFloat(getComputedStyle(finalProject).top) || 0;
-  const finalRect = finalProject.getBoundingClientRect();
-  const sectionRect = projectsSection.getBoundingClientRect();
-  const finalIsPinned = finalRect.top <= stickyTop + 1 && sectionRect.bottom > 0;
-
-  projectsSection.classList.toggle('final-project-active', finalIsPinned);
+// On short screens a pinned card would hide its own buttons.
+const stack = document.querySelector('.project-stack');
+const firstSlide = stack.querySelector('.project');
+function fitProjectStack() {
+  stack.classList.remove('unpinned');
+  const pin = parseFloat(getComputedStyle(firstSlide).top);
+  stack.classList.toggle('unpinned', pin + firstSlide.offsetHeight + 16 > window.innerHeight);
 }
-
-function scheduleFinalProjectStateUpdate() {
-  if (projectScrollFrame !== null) return;
-  projectScrollFrame = requestAnimationFrame(updateFinalProjectState);
-}
-
-window.addEventListener('scroll', scheduleFinalProjectStateUpdate, { passive: true });
-window.addEventListener('resize', scheduleFinalProjectStateUpdate);
-updateFinalProjectState();
-
-
-
-
+new ResizeObserver(fitProjectStack).observe(firstSlide);
+window.addEventListener('resize', fitProjectStack);
+fitProjectStack();
 
 const modal = document.getElementById('project-modal');
 const modalCard = modal.querySelector('.modal-card');
@@ -388,7 +330,11 @@ function setModalOriginFrom(el){
   modalCard.style.setProperty('--start-y', cy + 'px');
 }
 
+let projectTrigger;
 function openProjectModal(card, originEl){
+  projectTrigger = originEl;
+  modal.inert = false;
+  modalCard.scrollTop = 0;
   const title = card.dataset.title || card.querySelector('h3')?.textContent || 'Project';
   const repo  = card.dataset.repo  || ''; // e.g., https://github.com/ParthD77/rot_vid_gen
   const linkLabel = card.dataset.linkLabel || 'View on GitHub';
@@ -423,12 +369,15 @@ function openProjectModal(card, originEl){
   setModalOriginFrom(originEl || card.querySelector('.project-cta') || card);
   modal.classList.remove('closing');
   modal.classList.add('show');
+  closeSumBtn.focus({ preventScroll: true });
   document.body.style.overflow = 'hidden';
 }
 
 function closeProjectModal(){
   if (!modal.classList.contains('show') && !modal.classList.contains('open')) return;
 
+  modal.inert = true;
+  projectTrigger?.focus({ preventScroll: true });
   modal.classList.add('closing');
   modal.classList.remove('show', 'open');
   document.body.style.overflow = '';
@@ -437,6 +386,14 @@ function closeProjectModal(){
     modal.classList.remove('closing');
   }, 320);
 }
+
+modal.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  event.preventDefault();
+  const next = document.activeElement === closeSumBtn && modalRepo.hasAttribute('href')
+    ? modalRepo : closeSumBtn;
+  next.focus();
+});
 
 // Open from card buttons
 document.querySelectorAll('.project-cta').forEach(btn=>{
@@ -520,7 +477,7 @@ if (contactSheet) {
   }
 
   function isPDF(href) {
-    return href.toLowerCase().endsWith('.pdf');
+    return new URL(href, document.baseURI).pathname.toLowerCase().endsWith('.pdf');
   }
 
   // open the sheet

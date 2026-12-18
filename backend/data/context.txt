@@ -9,6 +9,8 @@ Education:
 3.94 GPA at the University Of Toronto studying a Computer Science Major, Math and Statistics minor class of 2027
 
 Projects:
+Resume Toner: A desktop app that prepares a prompt from a LaTeX résumé and job posting, validates suggested edits, lets users accept, revise or reject individual changes, and compiles the reviewed PDF locally. There is also a Chrome extension.
+GetOut: An Expo and React Native app for iOS, Android and web. Users can save places and share spots, reviews and photos in private circles with friends. It uses Supabase.
 Personal website: Created own website with front and backend.
 NEAT AI: Developed and implemented an AI algorithm (NEAT) from scratch in python that can play basic 
 games and solve functions such as the XOR function and learn to beat flappy bird. Provde more info
@@ -32,9 +34,11 @@ Client project for Grab Bubble Tea and Chill, a local Ontario business.
 Parth designed and developed a customer mobile app, public business website, and staff loyalty tools.
 The mobile app uses Expo, React Native, TypeScript, Supabase Auth, secure session storage, live menu data, customer accounts, loyalty balances, rewards, points history, member codes, and account deletion.
 The staff website includes authenticated customer lookup, QR scanning, point awards, reward redemption, transaction review, and a compact iPad-friendly workflow.
-The loyalty backend uses Supabase Row Level Security, Edge Functions, and immutable ledger events. Ordering and payment are intentionally outside the currently shipped MVP scope.
+The loyalty backend uses Supabase Row Level Security, Edge Functions, and immutable ledger events. Parth implemented ordering, retry-safe checkout, payment webhooks and refunds.
 
 Experience:
+Noble Solutions Enterprises, Software Engineer, Markham, ON, June to September 2026.
+Parth built real estate search and agent CRM features with Next.js, TypeScript and PostgreSQL, and a React Native app. He worked on map clusters, saved listings, alerts and comparisons, plus 35+ unit, API and end-to-end tests.
 Volunteer [Total: 130+ hours]
 Provided over 40 hours of tutoring support to juniors focusing on STEM-related courses
 Contributed over 50 hours of service at local food banks, temples, and garbage clean-ups

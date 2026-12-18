@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QL5LL3G9LT"></script>
@@ -22,7 +22,7 @@
 
     
     <title>Parth Dhroovji | Portfolio</title>
-    <link rel="stylesheet" href="frontend/style.css?v=20260618-7">
+    <link rel="stylesheet" href="frontend/style.css?v=20261218-6">
     <meta charset="UTF-8">
 
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@latest/tsparticles.bundle.min.js"></script>
@@ -43,7 +43,19 @@
     <div id="tsparticles"></div>
 
     <nav class="navbar">
-      <h2>Parth Dhroovji</h2>
+      <div class="header-tools">
+        <svg class="monogram" viewBox="0 0 64 46" aria-hidden="true">
+        <defs><linearGradient id="ice" x2="0" y2="1"><stop stop-color="#b5eaff"/><stop offset="1" stop-color="#38b9ec"/></linearGradient></defs>
+        <path fill="none" stroke="url(#ice)" stroke-width="7" d="M3 6h28a9 9 0 0 1 0 18H15a9 9 0 0 0-9 9v6M45 15h2a13 13 0 0 1 0 26H23V30"/>
+        </svg>
+        <button id="open-chat" type="button" aria-haspopup="dialog" aria-controls="chatbox-wrapper">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M8 19H3l1.8-4A9 9 0 1 1 8 19Z"/>
+            <path d="M8 11h2m2 0h2m2 0h2"/>
+          </svg>
+          Ask AI
+        </button>
+      </div>
       <nav>
         <a href="#" data-scroll-to="heroflex">Home</a>
         <a href="#" data-scroll-to="about-me">About</a>
@@ -57,29 +69,38 @@
 
 
     <section id="heroflex">
-      <div id="hello_image">
-        <h1 id="herohello">Hi, I'm 
-          <span id="heroname">Parth Dhroovji</span>
-          <img src="frontend/assets/hand_wave.png" alt="Hand Wave" id="wave-hand">
-        </h1>
-        
+      <svg class="terrain-effects" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="terrain-sway">
+            <feTurbulence type="fractalNoise" baseFrequency=".004 .012" numOctaves="1" seed="14" result="flow"/>
+            <!-- Move the displacement field continuously along a closed path. -->
+            <feOffset in="flow" result="moving-flow" dx="24">
+              <animate attributeName="dx" values="24;21;12;0;-12;-21;-24;-21;-12;0;12;21;24"
+                dur="10s" calcMode="linear" repeatCount="indefinite"/>
+              <animate attributeName="dy" values="0;12;21;24;21;12;0;-12;-21;-24;-21;-12;0"
+                dur="10s" calcMode="linear" repeatCount="indefinite"/>
+            </feOffset>
+            <feDisplacementMap in="SourceGraphic" in2="moving-flow" xChannelSelector="R" yChannelSelector="G" scale="24"/>
+          </filter>
+        </defs>
+      </svg>
+      <div class="hero-copy">
+        <div id="hello_image">
+          <h1 id="herohello">Hi, I'm
+            <span id="heroname">Parth Dhroovji</span>
+            <img src="frontend/assets/hand_wave.png" alt="Hand Wave" id="wave-hand">
+          </h1>
+
+        </div>
+        <p id="herointro">I'm a <span id="heropara"></span></p>
+        <p id="herobody">Welcome to my portfolio. I'm always looking for new opportunities so
+          feel free to reach out.
+        </p>
+        <div class="hero-actions">
+          <a href="#experience">View work <span aria-hidden="true">↓</span></a>
+          <a href="mailto:parth.dhroovji@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <p id="herointro">I'm a <span id="heropara"></span></p>
-      <p id="herobody">Welcome to my portfolio. I'm always looking for new opportunities so
-        feel free to reach out.
-      </p>
-    </section>
-
-
-
-    <section id="chatbot">
-      <h3>Have a question about me?</h3>
-      <p class="chatbot-description">Ask about my experience, projects, skills, or education.</p>
-      <form id="chatform">
-        <input id="chatinput" type="text" placeholder="What would you like to know?" maxlength="200">
-        <button id="submit">Ask</button>
-      </form>
-      <p id="charCount1">Character limit: 0/200</p>
     </section>
 
 
@@ -99,254 +120,276 @@
           </div>
         </div>
         <div id="about-right">
-          <p>🎓 I'm a Computer Science student at UofT with a passion in AI.</p>
-          <p>💻 I code games, automate tasks, and explore AI-driven solutions.</p>
-          <p>🧠 In my spare time I love trying new logical problems and learning from other points of view.</p>
-          <p>💪 Rock climbing is my favourite pass time and it's improved my health a lot.</p>
+          <p>🎓 Studying computer science at the University of Toronto, with minors in math and statistics.</p>
+          <p>💻 I like building tools for things I do over and over, like tailoring my résumé for each job application.</p>
+          <p>🐦 One of my favourite experiments was teaching a bird to dodge pipes by evolving its neural network.</p>
+          <p>🧗 Off the computer, you’ll usually find me working out the next move on a climbing wall.</p>
         </div>
       </div>
     </section>
 
 
     <section id="experience">
-      <div class="experience-heading">
-        <p class="section-eyebrow">Applied experience</p>
-        <h1>Work Experience</h1>
-        <p>I build software around real business constraints, not just technical demos.</p>
+      <h1>Work Experience</h1>
+      <div class="experience-employers" role="tablist" aria-label="Employers">
+        <button type="button" role="tab" id="employer-noble" aria-selected="true" aria-controls="experience-noble">Noble Solutions</button>
+        <button type="button" role="tab" id="employer-grab" aria-selected="false" aria-controls="experience-grab" tabindex="-1">Grab Bubble Tea</button>
       </div>
-
-      <div class="experience-shell">
-        <article class="experience-overview">
+      <article class="experience-shell" id="experience-noble" role="tabpanel" aria-labelledby="employer-noble">
+        <div class="experience-overview">
           <div class="experience-brand">
-            <img src="frontend/assets/grabboba-logo.png" alt="Grab Bubble Tea and Chill logo">
+            <svg class="location-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
+              <path d="M24 42S10 27 10 17a14 14 0 1 1 28 0c0 10-14 25-14 25Z"/>
+              <path d="m16 18 8-7 8 7m-14-2v8h12v-8"/>
+            </svg>
+            <div>
+              <p class="experience-type">Jun – Sep 2026</p>
+              <h3 id="noble-role">Software Engineer</h3>
+              <p class="experience-company">Noble Solutions Enterprises</p>
+            </div>
+          </div>
+          <p class="experience-summary">I built a real estate search platform where buyers could compare homes and agents could follow up on the listings buyers saved.</p>
+          <div class="experience-stack">
+            <span>Next.js</span><span>TypeScript</span><span>React Native</span><span>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="experience-detail">
+          <div class="experience-tabs" role="tablist" aria-label="Noble Solutions Enterprises highlights">
+            <button type="button" class="experience-tab" role="tab" id="noble-tab-0" aria-controls="noble-panel-0" aria-selected="true" tabindex="0">Product</button>
+            <button type="button" class="experience-tab" role="tab" id="noble-tab-1" aria-controls="noble-panel-1" aria-selected="false" tabindex="-1">Engineering</button>
+            <button type="button" class="experience-tab" role="tab" id="noble-tab-2" aria-controls="noble-panel-2" aria-selected="false" tabindex="-1">Testing</button>
+          </div>
+          <div class="experience-panels">
+            <div class="experience-panel" role="tabpanel" id="noble-panel-0" aria-labelledby="noble-tab-0" tabindex="0">
+              <p class="experience-type">Home search</p>
+              <h4>From map search to a shortlist</h4>
+              <ul>
+                <li>Buyers could browse MLS listings on a map and compare homes side by side.</li>
+                <li>Saved homes and alerts helped buyers keep track of new options.</li>
+                <li>Agents could see which homes interested each buyer in their CRM.</li>
+              </ul>
+            </div>
+            <div class="experience-panel" role="tabpanel" id="noble-panel-1" aria-labelledby="noble-tab-1" tabindex="0" hidden>
+              <p class="experience-type">Map performance</p>
+              <h4>Searching a neighbourhood</h4>
+              <ul>
+                <li>I indexed the geographic queries in PostgreSQL to find listings within the map view.</li>
+                <li>I grouped nearby homes into clusters so buyers could explore a wider area.</li>
+                <li>I used Better Auth and role-based permissions to control access to buyer data.</li>
+              </ul>
+            </div>
+            <div class="experience-panel" role="tabpanel" id="noble-panel-2" aria-labelledby="noble-tab-2" tabindex="0" hidden>
+              <p class="experience-type">Release checks</p>
+              <h4>Catching regressions before and after release</h4>
+              <ul>
+                <li>I added 35+ tests covering individual components, API calls and end-to-end workflows.</li>
+                <li>Automated checks ran in CI before release.</li>
+                <li>After deployment, I checked API response times and page loads against our targets.</li>
+              </ul>
+            </div>
+          </div>
+          <img class="experience-photo experience-map" src="frontend/assets/noble-map.webp" loading="lazy" alt="Vancouver property search map showing clusters of listings and price markers">
+        </div>
+      </article>
+      <article class="experience-shell" id="experience-grab" role="tabpanel" aria-labelledby="employer-grab" hidden>
+        <div class="experience-overview">
+          <div class="experience-brand">
+            <img src="frontend/assets/grabboba-logo.webp" alt="">
             <div>
               <p class="experience-type">Client project</p>
-              <h3>Mobile & Full-Stack Developer</h3>
+              <h3 id="grab-role">Software Developer &amp; Technical Consultant</h3>
               <p class="experience-company">Grab Bubble Tea and Chill</p>
             </div>
           </div>
-
-          <p class="experience-summary">Designed and developed a customer mobile experience and supporting staff tools for a local Ontario business, translating store operations into secure, practical software.</p>
-
-          <div class="experience-stack" aria-label="Technologies used">
-            <span>React Native</span>
-            <span>Expo</span>
-            <span>TypeScript</span>
-            <span>Supabase</span>
-            <span>Edge Functions</span>
+          <p class="experience-summary">I built the app and website for a Brampton bubble tea shop. Customers can order ahead, and staff can scan a QR code to update loyalty points.</p>
+          <div class="experience-stack">
+            <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span>
           </div>
-
-          <a class="experience-link" href="https://grabbubbleteaandchill.ca" target="_blank" rel="noopener">View live business site</a>
-        </article>
-
-        <div class="experience-detail">
-          <div class="experience-tabs" role="tablist" aria-label="GrabBoba project highlights">
-            <button class="experience-tab active" type="button" role="tab" aria-selected="true" data-experience-tab="product">Product</button>
-            <button class="experience-tab" type="button" role="tab" aria-selected="false" data-experience-tab="engineering">Engineering</button>
-            <button class="experience-tab" type="button" role="tab" aria-selected="false" data-experience-tab="operations">Operations</button>
+          <div class="experience-links">
+            <a class="experience-link" href="https://grabbubbleteaandchill.ca" target="_blank" rel="noopener">Website ↗</a>
+            <a class="experience-link" href="https://apps.apple.com/ca/app/grabboba/id6760920262" target="_blank" rel="noopener">App Store ↗</a>
           </div>
-
-          <div class="experience-panels">
-            <div class="experience-panel active" role="tabpanel" data-experience-panel="product">
-              <p class="experience-kicker">Customer experience</p>
-              <h3>Turned a physical menu and loyalty program into a focused mobile product.</h3>
-              <ul>
-                <li>Built searchable, category-driven menu browsing backed by live menu data.</li>
-                <li>Implemented customer accounts, loyalty balances, rewards, and member codes.</li>
-                <li>Kept the MVP honest by separating shipped loyalty features from future ordering and payment scope.</li>
-              </ul>
-            </div>
-
-            <div class="experience-panel" role="tabpanel" data-experience-panel="engineering" hidden>
-              <p class="experience-kicker">Secure architecture</p>
-              <h3>Connected mobile, web, and backend systems with clear authorization boundaries.</h3>
-              <ul>
-                <li>Used Supabase Auth, RLS, Edge Functions, and secure device session storage.</li>
-                <li>Designed immutable loyalty ledger events instead of unsafe direct balance edits.</li>
-                <li>Added account deletion and privacy behavior aligned with App Store requirements.</li>
-              </ul>
-            </div>
-
-            <div class="experience-panel" role="tabpanel" data-experience-panel="operations" hidden>
-              <p class="experience-kicker">In-store workflow</p>
-              <h3>Built staff tooling around the speed and constraints of a real counter.</h3>
-              <ul>
-                <li>Created an iPad-friendly staff dashboard for customer lookup and loyalty actions.</li>
-                <li>Added QR scanning with native and WebKit-compatible fallback decoding.</li>
-                <li>Separated compact operator controls from debug and transaction-review tools.</li>
-              </ul>
-            </div>
-          </div>
-
-          <img class="experience-photo" src="frontend/assets/grabboba-storefront.jpg" alt="Grab Bubble Tea and Chill storefront">
         </div>
-      </div>
+        <div class="experience-detail">
+          <div class="experience-tabs" role="tablist" aria-label="Grab Bubble Tea and Chill highlights">
+            <button type="button" class="experience-tab" role="tab" id="grab-tab-0" aria-controls="grab-panel-0" aria-selected="true" tabindex="0">Product</button>
+            <button type="button" class="experience-tab" role="tab" id="grab-tab-1" aria-controls="grab-panel-1" aria-selected="false" tabindex="-1">Engineering</button>
+            <button type="button" class="experience-tab" role="tab" id="grab-tab-2" aria-controls="grab-panel-2" aria-selected="false" tabindex="-1">Operations</button>
+          </div>
+          <div class="experience-panels">
+            <div class="experience-panel" role="tabpanel" id="grab-panel-0" aria-labelledby="grab-tab-0" tabindex="0">
+              <p class="experience-type">Customer experience</p>
+              <h4>Ordering ahead and earning rewards</h4>
+              <ul>
+                <li>Customers can search the menu by drink or browse by category.</li>
+                <li>They can order ahead and pull up a member code at the counter.</li>
+                <li>The app shows their points balance, rewards and transaction history.</li>
+              </ul>
+            </div>
+            <div class="experience-panel" role="tabpanel" id="grab-panel-1" aria-labelledby="grab-tab-1" tabindex="0" hidden>
+              <p class="experience-type">Payments</p>
+              <h4>One order, even if checkout retries</h4>
+              <ul>
+                <li>I made repeat checkout requests safe so a retry wouldn’t create another order.</li>
+                <li>Payment webhooks update the order status, and the system handles refunds.</li>
+                <li>Database transactions keep loyalty point changes consistent.</li>
+              </ul>
+            </div>
+            <div class="experience-panel" role="tabpanel" id="grab-panel-2" aria-labelledby="grab-tab-2" tabindex="0" hidden>
+              <p class="experience-type">At the counter</p>
+              <h4>A faster way to look up a customer</h4>
+              <ul>
+                <li>I built an iPad dashboard for scanning QR codes, finding customers and redeeming rewards.</li>
+                <li>I added a fallback scanner for browsers without native QR support.</li>
+                <li>Staff can review transactions separately from the checkout controls.</li>
+              </ul>
+            </div>
+          </div>
+          <img class="experience-photo" src="frontend/assets/grabboba-storefront.jpg" loading="lazy" alt="Grab Bubble Tea and Chill storefront">
+        </div>
+      </article>
     </section>
 
-
-    
     <section id="projects">
       <div id="project-title"><h1>Projects</h1></div>
 
-      <div class="project proj1"
-          data-title="Prox - Friends"
-          data-desc="
-          Shipped on the Apple App Store as a privacy-first nearby friends app.
-          Built with Expo, React Native, TypeScript, Supabase Auth, RLS, and Edge Functions.
-          Reveals identity and map location only after both users choose short-lived sharing.
-          Added exact or approximate visibility, private zones, blocking, background location, and push notifications.
-          "
-          data-repo="https://apps.apple.com/us/app/proxi-friends/id6760445064"
-          data-link-label="Download on App Store"
-          data-modalimg="frontend/assets/proxi-icon.png"
-          data-image-fit="contain">
-        <div class="project-content">
-          <div class="project-status">Available on the App Store</div>
-          <h3>Prox - Friends</h3>
-          <p>A privacy-first mobile app that anonymously alerts approved friends when they are nearby, revealing identity and location only after explicit, time-limited sharing.</p>
-          <div class="project-actions">
-            <button class="project-cta" data-open>Learn More →</button>
-            <a class="app-store-link" href="https://apps.apple.com/us/app/proxi-friends/id6760445064" target="_blank" rel="noopener">Download</a>
+      <div class="project-stack">
+        <div class="project"
+            data-title="Prox - Friends"
+            data-desc="
+            Shipped on the Apple App Store as a privacy-first nearby friends app.
+            Built with Expo, React Native, TypeScript, Supabase Auth, RLS, and Edge Functions.
+            Reveals identity and map location only after both users choose short-lived sharing.
+            Added exact or approximate visibility, private zones, blocking, background location, and push notifications.
+            "
+            data-repo="https://apps.apple.com/us/app/proxi-friends/id6760445064"
+            data-link-label="Download on App Store"
+            data-modalimg="frontend/assets/proxi-icon.png"
+            data-image-fit="contain">
+          <div class="project-content">
+            <div class="project-status">Available on the App Store</div>
+            <h3>Prox - Friends</h3>
+            <p>A privacy-first mobile app that anonymously alerts approved friends when they are nearby, revealing identity and location only after explicit, time-limited sharing.</p>
+            <div class="project-actions">
+              <button class="project-cta" data-open>Learn More →</button>
+              <a class="app-store-link" href="https://apps.apple.com/us/app/proxi-friends/id6760445064" target="_blank" rel="noopener">Download</a>
+            </div>
+          </div>
+          <div class="project-thumb proxi-thumb">
+            <img src="frontend/assets/proxi-icon.png" alt="Proxi app icon">
           </div>
         </div>
-        <div class="project-thumb proxi-thumb">
-          <img src="frontend/assets/proxi-icon.png" alt="Proxi app icon">
-        </div>
-      </div>
 
-      <div class="project proj2"
-          data-title="Neuro-evolution AI Sim"
-          data-desc="
-          Built a NEAT simulation where both neural network weights and structures evolve over generations.
-          Represented each agent as a genome, then selected, crossed over, and mutated top performers.
-          Added fitness scoring to preserve useful traits and remove weak strategies quickly.
-          Visualized training progress, population diversity, and learning stability in real time.
-          "
-          data-repo="https://github.com/ParthD77/ML-using-NEAT"
-          data-modalimg="frontend/assets/neural-net.png"
-          data-image-fit="cover">
-        <div class="project-content">
-          <h3>Neuro-evolution AI Sim</h3>
-          <p>NEAT is an AI algorithm that teaches virtual agents to learn and adapt entirely through evolution. Using a growing neural network, it simulates natural selection to breed smarter agents that quickly reach over 95% task success within about 20 generations.</p>
-          <div class="project-actions">
-            <button class="project-cta" data-open>Learn More →</button>
-            <a class="app-store-link" href="/NEAT/">Launch demo</a>
+        <div class="project"
+            data-title="Neuro-evolution AI Sim"
+            data-desc="
+            Built a NEAT simulation where both neural network weights and structures evolve over generations.
+            Represented each agent as a genome, then selected, crossed over, and mutated top performers.
+            Added fitness scoring to preserve useful traits and remove weak strategies quickly.
+            Visualized training progress, population diversity, and learning stability in real time.
+            "
+            data-repo="https://github.com/ParthD77/ML-using-NEAT"
+            data-modalimg="frontend/assets/neural-net.png"
+            data-image-fit="cover">
+          <div class="project-content">
+            <h3>Neuro-evolution AI Sim</h3>
+            <p>NEAT is an AI algorithm that teaches virtual agents to learn and adapt entirely through evolution. Using a growing neural network, it simulates natural selection to breed smarter agents that quickly reach over 95% task success within about 20 generations.</p>
+            <div class="project-actions">
+              <button class="project-cta" data-open>Learn More →</button>
+              <a class="app-store-link" href="/NEAT/">Launch demo</a>
+            </div>
+          </div>
+          <div class="project-thumb">
+            <img src="frontend/assets/neural-net.png" alt="NEAT flappy preview">
           </div>
         </div>
-        <div class="project-thumb">
-          <img src="frontend/assets/neural-net.png" alt="NEAT flappy preview">
-        </div>
-      </div>
 
-      <div class="project proj3"
-          data-title="YoutubeShortBot"
-          data-desc="
-          Automated short-form video creation with Python, AI-generated scripts, voiceover, subtitles, and background footage.
-          Used MoviePy and ffmpeg to trim, sequence, caption, and export vertical 9:16 videos.
-          Matched text overlays to narration timing so clips are readable without manual editing.
-          Reduced repetitive editing work from hours of timeline cleanup to a few generated steps.
-          "
-          data-repo="https://github.com/ParthD77/rot_vid_gen"
-          data-modalimg="frontend/assets/yt-banner.png"
-          data-image-fit="cover">
-        <div class="project-content">
-          <h3>YoutubeShortBot</h3>
-          <p>YouTubeShortBot automatically creates ready-to-post clips using AI. It creates dialogue, voiceover, subtitles, and edits them together with background video cutting the editing process time to minutes instead of hours.</p>
-          <button class="project-cta" data-open>Learn More →</button>
+        <div class="project"
+            data-title="YoutubeShortBot"
+            data-desc="
+            Automated short-form video creation with Python, AI-generated scripts, voiceover, subtitles, and background footage.
+            Used MoviePy and ffmpeg to trim, sequence, caption, and export vertical 9:16 videos.
+            Matched text overlays to narration timing so clips are readable without manual editing.
+            Reduced repetitive editing work from hours of timeline cleanup to a few generated steps.
+            "
+            data-repo="https://github.com/ParthD77/rot_vid_gen"
+            data-modalimg="frontend/assets/yt-banner.png"
+            data-image-fit="cover">
+          <div class="project-content">
+            <h3>YoutubeShortBot</h3>
+            <p>YouTubeShortBot automatically creates ready-to-post clips using AI. It creates dialogue, voiceover, subtitles, and edits them together with background video cutting the editing process time to minutes instead of hours.</p>
+            <button class="project-cta" data-open>Learn More →</button>
+          </div>
+          <div class="project-thumb">
+            <img src="frontend/assets/yt-banner.png" alt="Video generator preview">
+          </div>
         </div>
-        <div class="project-thumb">
-          <img src="frontend/assets/yt-banner.png" alt="Video generator preview">
-        </div>
-      </div>
 
-      <div class="project proj4"
-          data-title="AI-powered Full-stack Portfolio"
-          data-desc="
-          Built this portfolio as a full-stack site with HTML, CSS, JavaScript, and a Flask backend on Render.
-          Integrated an AI assistant that answers visitor questions about my projects, experience, and background.
-          Added contact form delivery with reCAPTCHA checks, CORS protections, and backend input validation.
-          Designed the frontend as a live project showcase instead of a static resume page.
-          "
-          data-repo="https://github.com/ParthD77/portfolio"
-          data-modalimg="frontend/assets/website.png"
-          data-image-fit="contain">
-        <div class="project-content">
-          <h3>AI-powered Full-stack Portfolio</h3>
-          <p>AI-powered personal website that doubles as a live portfolio and chatbot. Visitors can explore my projects and interact with an AI assistant that answers questions about me in real time. The site is secured with reCAPTCHA and a Flask backend, ensuring spam-free contact forms.</p>
-          <button class="project-cta" data-open>Learn More →</button>
+        <div class="project"
+            data-title="Resume Toner"
+            data-desc="
+            The desktop app turns a LaTeX résumé and a job posting into a prompt you can use in ChatGPT.
+            It checks the response before showing each suggested change for you to accept, edit or reject.
+            The final PDF compiles locally. A separate Chrome extension supports a browser workflow with Gemini.
+            "
+            data-repo="https://github.com/ParthD77/ResumeToner"
+            data-link-label="View on GitHub"
+            data-image-fit="contain">
+          <div class="project-content">
+            <h3>Resume Toner</h3>
+            <p>Review suggested edits to your résumé one at a time, then compile the version you want into a PDF on your computer.</p>
+            <button class="project-cta" data-open>Learn More →</button>
+          </div>
+          <div class="project-thumb illustration">
+            <img src="frontend/assets/resume-toner.svg" alt="Résumé with an edit ready for review">
+          </div>
         </div>
-        <div class="project-thumb">
-          <img src="frontend/assets/website.png" alt="AI companion preview">
-        </div>
-      </div>
 
-      <div class="project proj5"
-          data-title="SHMUP – Retro Space Shooter"
-          data-desc="
-          Built a retro space shooter with modular rendering, movement, collision, and event systems.
-          Added enemy waves, randomized attack patterns, score tracking, player health, and upgrade logic.
-          Used frame-independent movement and collision checks to keep gameplay responsive.
-          Structured the game so new weapons, enemy types, and levels can be added cleanly.
-          "
-          data-repo="https://github.com/ParthD77/SHMUP"
-          data-modalimg="frontend/assets/SHMUP.png"
-          data-image-fit="contain">
-        <div class="project-content">
-          <h3>SHMUP – Retro Space Shooter</h3>
-          <p>SHMUP is a retro-style space shooter game built from scratch, featuring fast-paced gameplay, power-ups, and dynamic enemy waves. It blends classic arcade mechanics with smooth animations and responsive controls for an old-school yet modern feel. The game showcases procedural level generation, increasing difficulty over time, and a fully custom scoring system to keep players engaged.</p>
-          <button class="project-cta" data-open>Learn More →</button>
+        <div class="project"
+            data-title="SHMUP – Retro Space Shooter"
+            data-desc="
+            Built a retro space shooter with modular rendering, movement, collision, and event systems.
+            Added enemy waves, randomized attack patterns, score tracking, player health, and upgrade logic.
+            Used frame-independent movement and collision checks to keep gameplay responsive.
+            Structured the game so new weapons, enemy types, and levels can be added cleanly.
+            "
+            data-repo="https://github.com/ParthD77/SHMUP"
+            data-modalimg="frontend/assets/SHMUP.png"
+            data-image-fit="contain">
+          <div class="project-content">
+            <h3>SHMUP – Retro Space Shooter</h3>
+            <p>SHMUP is a retro-style space shooter game built from scratch, featuring fast-paced gameplay, power-ups, and dynamic enemy waves. It blends classic arcade mechanics with smooth animations and responsive controls for an old-school yet modern feel. The game showcases procedural level generation, increasing difficulty over time, and a fully custom scoring system to keep players engaged.</p>
+            <button class="project-cta" data-open>Learn More →</button>
+          </div>
+          <div class="project-thumb">
+            <img src="frontend/assets/SHMUP.png" alt="SHMUP preview">
+          </div>
         </div>
-        <div class="project-thumb">
-          <img src="frontend/assets/SHMUP.png" alt="SHMUP preview">
-        </div>
-      </div>
 
-      <div class="project proj6"
-          data-title="Music Mixer – Java Beat Maker"
-          data-desc="
-          Created a Java desktop beat maker for layering tracks, sounds, and loops in real time.
-          Used JavaFX for the interface and Java Sound APIs for playback and audio control.
-          Added multi-track timing so active sounds stay synchronized while the user experiments.
-          Focused the workflow on fast musical sketching without needing professional studio software.
-          "
-          data-repo="https://github.com/ParthD77/Music-Mixer"
-          data-modalimg="frontend/assets/music-mixer.png"
-          data-image-fit="contain">
-        <div class="project-content">
-          <h3>Music Mixer – Java Beat Maker</h3>
-          <p>Music Mixer is a desktop app that lets users create and layer beats, melodies, and sound effects in real time. It’s designed to make music production approachable—users can experiment with sound without needing expensive professional tools.</p>
-          <button class="project-cta" data-open>Learn More →</button>
-        </div>
-        <div class="project-thumb">
-          <img src="frontend/assets/music-mixer.png" alt="Music mixer preview">
-        </div>
-      </div>
-
-      <div class="project proj6"
-          data-title="Proxi – Privacy-First Nearby Friends"
-          data-desc="
-          Built a cross-platform mobile app with Expo, React Native, and TypeScript for anonymous nearby-friend alerts.
-          Designed explicit, short-lived location sharing so identities and map pins appear only after a current proximity event.
-          Implemented Supabase Auth, Row Level Security, RPC-mediated friendship actions, private profile storage, and Edge Functions.
-          Added exact or approximate visibility, private zones, blocking, background location, push notifications, and in-app privacy controls.
-          "
-          data-repo=""
-          data-legacy-proxi="true"
-          data-modalimg="frontend/assets/proxi-icon.png"
-          data-image-fit="contain">
-        <div class="project-content">
-          <h3>Proxi – Privacy-First Nearby Friends</h3>
-          <p>A mobile app that anonymously alerts approved friends when they are nearby, then reveals identity and location only after explicit, time-limited sharing. Built around privacy-first location architecture rather than permanent tracking.</p>
-          <button class="project-cta" data-open>Learn More →</button>
-        </div>
-        <div class="project-thumb proxi-thumb">
-          <img src="frontend/assets/proxi-icon.png" alt="Proxi app icon">
+        <div class="project"
+            data-title="GetOut"
+            data-desc="
+            Save local spots to a personal list so you can find them again when you’re planning a day out.
+            Create private circles for sharing places, reviews and photos with friends.
+            I built GetOut for iOS, Android and the web with React Native, Expo and Supabase.
+            "
+            data-repo="https://parthdhroovji.me/GetOut/"
+            data-link-label="Visit GetOut"
+            data-image-fit="contain">
+          <div class="project-content">
+            <h3>GetOut</h3>
+            <p>Keep track of places you want to visit. Share a spot, photos and a review with a private circle of friends.</p>
+            <button class="project-cta" data-open>Learn More →</button>
+          </div>
+          <div class="project-thumb illustration">
+            <img src="frontend/assets/getout.svg" alt="Map with saved places and a photo of a mountain lake">
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Modal ===== -->
-    <div id="project-modal" class="modal">
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" inert>
       <div class="modal-backdrop"></div>
       <div class="modal-card">
         <button class="modal-close" aria-label="Close">×</button>
@@ -449,7 +492,7 @@
         <a href="tel:6478689476" target="_blank">
           <img src="frontend/assets/phone.png" alt="Phone Number">
         </a>
-        <a href="frontend/assets/Parth_Dhroovji_Resume.pdf" target="_blank">
+        <a href="frontend/assets/Parth_Dhroovji_Resume.pdf?v=20261218" target="_blank">
           <img src="frontend/assets/resume.png" alt="Resume">
         </a>
 
@@ -477,26 +520,26 @@
       <div id="contact-anchor"></div>
     </section>
 
-    <section id="chatbox-wrapper">
+    <dialog id="chatbox-wrapper" aria-labelledby="chat-title">
       <div id="chatbox">
         <div id="chatbox-header">
-          <p>Parth’s AI Companion</p>
-          <button id="close-chat">&times;</button>
+          <p id="chat-title">Parth’s AI Companion</p>
+          <button id="close-chat" aria-label="Close chat">&times;</button>
         </div>
-        <div id="chat-messages">
-          <div class="message bot">Hi! Ask me anything about Parth and I'll try my best to answer 😊. Please give me a minute to cold-start on the first prompt.</div>
+        <div id="chat-messages" role="log">
+          <div class="message bot">Ask me about Parth’s projects, experience or education. The first reply may take a moment.</div>
         </div>
-        <p id="charCount2">Character limit: 200</p>
+        <p id="charCount2">0 / 200</p>
         <div id="chat-input-area">
-          <input id="chat-user-input" type="text" placeholder="Type your question..." maxlength="200"/>
-          <button id="send-chat">➤</button>
+          <input id="chat-user-input" autofocus aria-label="Question about Parth" type="text" placeholder="Type your question..." maxlength="200"/>
+          <button id="send-chat">Send</button>
         </div>
       </div>
-    </section>
+    </dialog>
 
 
 
-    <script src="frontend/script.js?v=20260618-7"></script>
+    <script src="frontend/script.js?v=20261218-3"></script>
 
   </body>
 </html>

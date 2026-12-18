@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#cce4ff"/><stop offset="1" stop-color="#7183e9"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.5" fill="#4053b8" opacity=".4"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v400H0z"/>
+  <path fill="url(#dots)" d="M0 0h600v400H0z"/>
+  <g transform="translate(115 42) rotate(-9 135 165)">
+    <rect width="265" height="336" x="-10" y="7" rx="14" fill="#38489d" opacity=".36"/>
+    <rect width="265" height="336" rx="14" fill="#fafbff"/>
+    <circle cx="49" cy="51" r="25" fill="#6a78d9"/>
+    <path stroke="#202953" stroke-width="13" d="M90 42h115M30 110h68M30 240h75"/>
+    <path stroke="#abb6ce" stroke-width="7" d="M90 63h85M30 134h198M30 156h172M30 178h183M30 200h130M30 263h192M30 284h144M30 305h175"/>
+  </g>
+  <g transform="translate(234 109)">
+    <rect x="-7" y="10" width="314" height="190" rx="18" fill="#232567" opacity=".26"/>
+    <rect width="314" height="190" rx="18" fill="#162242"/>
+    <text x="23" y="41" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="25">Review edit</text>
+    <path stroke="#ff9caa" stroke-width="7" d="M24 76h14m14 0h154"/>
+    <path stroke="#65e5c0" stroke-width="7" d="M24 106h14m-7-7v14m14-7h226"/>
+    <rect x="20" y="133" width="114" height="39" rx="19" fill="#73edcc"/>
+    <path d="m37 151 6 6 11-12" stroke="#10223d" fill="none" stroke-width="3"/>
+    <g font-family="Arial,sans-serif" font-size="18" font-weight="bold"><text x="61" y="159" fill="#10223d">Keep</text><text x="160" y="159" fill="#d0dcff">Edit</text><text x="228" y="159" fill="#d0dcff">Skip</text></g>
+  </g>
+</svg>
