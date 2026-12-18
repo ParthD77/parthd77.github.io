@@ -4,23 +4,22 @@ Interests: Ai, coding, rock climbing, motorcycles, sports, volleyball, tennis, g
 Avalibility: Eastern Standard Timezone, always open to chat
 Status: Student, open to work
 Skills: Python, Java, Ai, wbedevlopment
-Contact info: Instagram: Parthd77, Github: ParthD77, email: parth.dhroovji@gmail.com, Phonen number: 647-868-9476
+Contact info: Instagram: Parthd77, email: parth.dhroovji@gmail.com, phone: 647-868-9476
+GitHub profile: https://github.com/ParthD77
+Résumé (PDF): https://parthdhroovji.me/frontend/assets/Parth_Dhroovji_Resume.pdf?v=20261218
 Education:
-3.94 GPA at the University Of Toronto studying a Computer Science Major, Math and Statistics minor class of 2027
+University of Toronto, Honours BSc in Computer Science with minors in Mathematics and Statistics, Co-op Internship Program. Attending since September 2024, with expected graduation in April 2028. The résumé does not list a university GPA.
 
 Projects:
-Resume Toner: A desktop app that prepares a prompt from a LaTeX résumé and job posting, validates suggested edits, lets users accept, revise or reject individual changes, and compiles the reviewed PDF locally. There is also a Chrome extension.
+Resume Toner: A tool for tailoring a résumé to a job posting. The desktop app turns a LaTeX résumé and a job posting into a prompt for the user's ChatGPT session. It validates the pasted response, lets users accept, edit or reject each suggestion, and compiles the reviewed PDF locally. The desktop workflow does not require an API key. The separate Chrome extension captures the job posting from the current tab, uses the user's Gemini API key for analysis, and exports an ATS-friendly PDF after review. Source and setup: https://github.com/ParthD77/ResumeToner
 GetOut: An Expo and React Native app for iOS, Android and web. Users can save places and share spots, reviews and photos in private circles with friends. It uses Supabase.
-Personal website: Created own website with front and backend.
-NEAT AI: Developed and implemented an AI algorithm (NEAT) from scratch in python that can play basic 
-games and solve functions such as the XOR function and learn to beat flappy bird. Provde more info
-about the NEAT algorithm if needed.
-Reels Creator: A script that generates trending “brainrot” style stories and videos using AI and 
-edits everything into a postable video
-Music-Mixer: Creator of a sound mixing application 
-Retro-Space Shooter: Illustrated and designed an arcade-style space shooter game [Java and Python]
-Paypal clone [Java]
-Pong game [Java]
+Personal website: Built the portfolio and its Flask backend, which serves the chatbot and handles contact form submissions. Source: https://github.com/ParthD77/parthd77.github.io
+Neuro-evolution AI Simulation: The résumé describes a modular Java simulation that evolves feedforward neural networks using fitness-based selection, adaptive mutation, and parallelized training. The public ML-using-NEAT repository is a Python experiment that evolves neural network weights and structure for XOR and Flappy Bird. The XOR run stops when a network predicts all four cases correctly. The Flappy Bird runner uses Pygame, scores agents on survival and pipes passed, and logs training results to CSV. Source: https://github.com/ParthD77/ML-using-NEAT
+The portfolio also hosts a browser version of the Flappy Bird simulation: https://parthdhroovji.me/NEAT/
+YouTubeShortBot / short-form video pipeline: The public rot_vid_gen scripts turn a supplied text script and vertical background footage into a video with generated narration and timed subtitles. The Python pipeline uses OpenAI speech generation, Whisper, MoviePy, and ffmpeg. Source: https://github.com/ParthD77/rot_vid_gen
+Music-Mixer: Sound mixing application. Source: https://github.com/ParthD77/Music-Mixer
+SHMUP: Retro arcade-style space shooter. The public repository contains the Python project. Source: https://github.com/ParthD77/SHMUP
+Other practice projects: PayPal clone (https://github.com/ParthD77/Paypal-Clone) and Pong (https://github.com/ParthD77/PongGame).
 
 Proxi / Prox - Friends:
 Privacy-first iOS mobile app available on the Apple App Store.
@@ -30,7 +29,7 @@ Includes exact or approximate visibility, private-zone suppression, friend reque
 The backend uses Supabase Auth, Row Level Security, RPC-mediated friendship actions, private storage, and Edge Functions for location updates, push tokens, and account deletion.
 
 GrabBoba:
-Client project for Grab Bubble Tea and Chill, a local Ontario business.
+Software Developer and Technical Consultant for Grab Bubble Tea and Chill in Brampton, ON, from February to May 2026.
 Parth designed and developed a customer mobile app, public business website, and staff loyalty tools.
 The mobile app uses Expo, React Native, TypeScript, Supabase Auth, secure session storage, live menu data, customer accounts, loyalty balances, rewards, points history, member codes, and account deletion.
 The staff website includes authenticated customer lookup, QR scanning, point awards, reward redemption, transaction review, and a compact iPad-friendly workflow.
